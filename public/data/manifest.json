@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.03.1",
-  "generatedAt": "2026-12-03T05:45:38.186Z",
+  "version": "2026.12.04.1",
+  "generatedAt": "2026-12-04T06:27:42.045Z",
   "sources": [
     {
       "id": "cacem",
@@ -14,9 +14,9 @@
       "id": "cnsp",
       "name": "Réglementation des pêches cartographiée (CNSP)",
       "datasetId": "60c0ad5b8d17ba18c7b17bd0",
-      "url": "https://static.data.gouv.fr/resources/reglementation-des-peches-cartographiee/20261127-011822/reglementation-des-peches-cartographiee.csv",
-      "lastModified": "2026-11-27T01:18:31.448000+00:00",
-      "recordCount": 1199
+      "url": "https://static.data.gouv.fr/resources/reglementation-des-peches-cartographiee/67578d0c-92d4-44b4-8405-34ade40742aa/20261204-011820/reglementation-des-peches-cartographiee.csv",
+      "lastModified": "2026-12-04T01:18:27.160000+00:00",
+      "recordCount": 1205
     }
   ],
   "files": {
@@ -29,10 +29,10 @@
     "species.json": "caa6f232d8026003",
     "regulations.json": "6b96e9fd0500227f",
     "alerts.json": "4fb3ce078226aa53",
-    "facades/zones-MED.geojson": "a30458793a409734",
-    "facades/zones-MEMN.geojson": "259563003803c38b",
-    "facades/zones-NAMO.geojson": "f90beb584fba86ac",
-    "facades/zones-OTHER.geojson": "c8bc4e6d6e63db98",
-    "facades/zones-SA.geojson": "271bf775a587f02d"
+    "facades/zones-MED.geojson": "84e6b9d1d3aec24f",
+    "facades/zones-MEMN.geojson": "1df2318c15768ff7",
+    "facades/zones-NAMO.geojson": "fa8a66b5c8bcf046",
+    "facades/zones-OTHER.geojson": "7e951d8a0e1cab22",
+    "facades/zones-SA.geojson": "7227a80c50783193"
   }
 }
