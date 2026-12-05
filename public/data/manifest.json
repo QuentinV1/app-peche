@@ -1,14 +1,14 @@
 {
-  "version": "2026.12.04.1",
-  "generatedAt": "2026-12-04T06:27:42.045Z",
+  "version": "2026.12.05.1",
+  "generatedAt": "2026-12-05T14:47:34.718Z",
   "sources": [
     {
       "id": "cacem",
       "name": "Zones réglementaires CACEM",
       "datasetId": "682ae3040ebe621687ec64ad",
-      "url": "https://static.data.gouv.fr/resources/zones-reglementaires-cacem/20261127-200039/regulatory-areas.csv",
-      "lastModified": "2026-11-27T20:00:49.033000+00:00",
-      "recordCount": 4668
+      "url": "https://static.data.gouv.fr/resources/zones-reglementaires-cacem/c9fe6865-602f-452c-ab31-e1d25222c158/20261204-200040/regulatory-areas.csv",
+      "lastModified": "2026-12-04T20:00:54.230000+00:00",
+      "recordCount": 4670
     },
     {
       "id": "cnsp",
@@ -29,10 +29,10 @@
     "species.json": "caa6f232d8026003",
     "regulations.json": "6b96e9fd0500227f",
     "alerts.json": "4fb3ce078226aa53",
-    "facades/zones-MED.geojson": "84e6b9d1d3aec24f",
-    "facades/zones-MEMN.geojson": "1df2318c15768ff7",
-    "facades/zones-NAMO.geojson": "fa8a66b5c8bcf046",
-    "facades/zones-OTHER.geojson": "7e951d8a0e1cab22",
-    "facades/zones-SA.geojson": "7227a80c50783193"
+    "facades/zones-MED.geojson": "d879272ca4507dac",
+    "facades/zones-MEMN.geojson": "60d38311fa57e619",
+    "facades/zones-NAMO.geojson": "976b77a205d2c308",
+    "facades/zones-OTHER.geojson": "61f194a49c1a5a0e",
+    "facades/zones-SA.geojson": "4f808b13e040c205"
   }
 }
