@@ -5,6 +5,8 @@ import {
   getDoc,
   getDocFromServer,
   getDocs,
+  increment,
+  serverTimestamp,
   setDoc,
   writeBatch,
   type Firestore,
@@ -167,10 +169,56 @@ export type AccessVerificationResult =
   | { outcome: 'unauthorized'; email: string }
   | { outcome: 'offline_unverified'; email: string };
 
+const HUB_APP_NAMES: Record<string, string> = {
+  'app-charcuterie': "L'Affinoir (Charcuterie)",
+  'app-peche': 'App Pêche',
+  'app-voyage': 'App Voyage',
+  'budget-previsionnel': 'Budget Prévisionnel',
+  'cave-a-vin': 'La Cave à Vin',
+  'checklist-valise': 'Checklist Valise',
+  'livre-recettes': 'Livre de Recettes',
+  'suivi-chasse': 'Suivi Chasse',
+  'travaux-maison': 'Travaux Maison',
+  'mes-projets-ui': 'Mes Projets UI',
+};
+
+const recordedHubConnections = new Set<string>();
+
+async function recordHubConnection(
+  db: Firestore | null | undefined,
+  appId: string,
+  user: { uid: string; email: string | null | undefined; displayName?: string | null; photoURL?: string | null },
+): Promise<void> {
+  if (!db || !appId || !user.uid || !user.email) return;
+  const key = `${user.uid}_${appId}`;
+  if (recordedHubConnections.has(key)) return;
+  recordedHubConnections.add(key);
+  try {
+    const payload: Record<string, unknown> = {
+      uid: user.uid,
+      email: normalizeEmail(user.email),
+      appId: appId.slice(0, 60),
+      appName: (HUB_APP_NAMES[appId] || appId).slice(0, 80),
+      connectedAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      connectionCount: increment(1),
+    };
+    const cleanName = user.displayName?.trim();
+    if (cleanName) payload.displayName = cleanName.slice(0, 120);
+    const cleanPhoto = user.photoURL?.trim();
+    if (cleanPhoto && /^https?:\/\//i.test(cleanPhoto) && cleanPhoto.length <= 500) {
+      payload.photoURL = cleanPhoto;
+    }
+    await setDoc(doc(db, 'hub_connections', key), payload, { merge: true });
+  } catch {
+    // Ignore connection logging errors
+  }
+}
+
 export async function verifyUserAccess(
   db: Firestore | null | undefined,
   appId: string,
-  user: { uid: string; email: string | null | undefined },
+  user: { uid: string; email: string | null | undefined; displayName?: string | null; photoURL?: string | null },
 ): Promise<AccessVerificationResult> {
   const email = user.email ? normalizeEmail(user.email) : '';
   if (!email) {
@@ -198,6 +246,7 @@ export async function verifyUserAccess(
     const status = await resolveUserAccess(db, appId, email);
     if (status.hasAppAccess) {
       writeHubAuthCache(appId, user.uid, email, status);
+      void recordHubConnection(db, appId, user);
       return { outcome: 'authorized', status, offline: false };
     }
     clearHubAuthCache(appId);
