@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.31.1",
-  "generatedAt": "2026-12-31T13:34:13.088Z",
+  "version": "2027.01.01.1",
+  "generatedAt": "2027-01-01T14:01:41.523Z",
   "sources": [
     {
       "id": "cacem",
@@ -14,8 +14,8 @@
       "id": "cnsp",
       "name": "Réglementation des pêches cartographiée (CNSP)",
       "datasetId": "60c0ad5b8d17ba18c7b17bd0",
-      "url": "https://static.data.gouv.fr/resources/reglementation-des-peches-cartographiee/67578d0c-92d4-44b4-8405-34ade40742aa/20261225-011824/reglementation-des-peches-cartographiee.csv",
-      "lastModified": "2026-12-25T01:18:28.523000+00:00",
+      "url": "https://static.data.gouv.fr/resources/reglementation-des-peches-cartographiee/67578d0c-92d4-44b4-8405-34ade40742aa/20270101-011821/reglementation-des-peches-cartographiee.csv",
+      "lastModified": "2027-01-01T01:18:26.046000+00:00",
       "recordCount": 1207
     }
   ],
