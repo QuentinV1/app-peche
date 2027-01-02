@@ -1,13 +1,13 @@
 {
-  "version": "2027.01.01.1",
-  "generatedAt": "2027-01-01T14:01:41.523Z",
+  "version": "2027.01.02.1",
+  "generatedAt": "2027-01-02T12:42:37.435Z",
   "sources": [
     {
       "id": "cacem",
       "name": "Zones réglementaires CACEM",
       "datasetId": "682ae3040ebe621687ec64ad",
-      "url": "https://static.data.gouv.fr/resources/zones-reglementaires-cacem/c9fe6865-602f-452c-ab31-e1d25222c158/20261225-200041/regulatory-areas.csv",
-      "lastModified": "2026-12-25T20:00:45.953000+00:00",
+      "url": "https://static.data.gouv.fr/resources/zones-reglementaires-cacem/c9fe6865-602f-452c-ab31-e1d25222c158/20270101-200040/regulatory-areas.csv",
+      "lastModified": "2027-01-01T20:00:43.566000+00:00",
       "recordCount": 4657
     },
     {
